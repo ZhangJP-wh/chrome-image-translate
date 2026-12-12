@@ -5,7 +5,7 @@ Chrome / Edge 扩展：在网页**图片**或**选中的文字**上右键「翻�
 Chrome / Edge extension: right-click an **image** or **selected text** → **翻译** → **谷歌翻译** or **必应翻译**. The translation appears in a draggable floating window on the same page, without covering the original and without opening a new tab. Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English.
 
 **仓库 / Repo:** https://github.com/ZhangJP-wh/chrome-image-translate  
-**版本 / Version:** **0.1.15**（见 `manifest.json`）
+**版本 / Version:** **0.1.16**（见 `manifest.json`）
 
 ### 一句话场景 / What it’s for
 
@@ -229,6 +229,11 @@ Do not use real browsing history, private URLs, or real account data in README/r
 ---
 
 ## 变更 / Changelog
+
+### v0.1.16
+
+- 修复识别图片文字时，扩展错误页出现「Estimating resolution as 362」（上下文 offscreen.html）这类记录：这是内置识别引擎 Tesseract 在图片没有分辨率（DPI）信息时打印的提示，同类的还有「Detected N diacritics」。它们经 console.error 输出后被 Chrome 记成错误，识别和翻译本身并没有失败。现在识别线程只过滤这两条已知的无害提示，其他错误仍照常记录；识别参数和识别结果与 0.1.15 完全相同  
+  Fixed entries such as 「Estimating resolution as 362」 (context offscreen.html) on the extension errors page during image OCR. It is a notice printed by the bundled Tesseract engine when an image has no resolution (DPI) metadata; 「Detected N diacritics」 is a similar notice. Both go through console.error, so Chrome records them as errors, although recognition and translation did not fail. The OCR worker now drops only these two known harmless notices, and every other error is still logged. OCR parameters and recognition results are exactly the same as in 0.1.15
 
 ### v0.1.15
 
