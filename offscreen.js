@@ -7,7 +7,7 @@ let workerLock = Promise.resolve();
 
 function workerOptions() {
   return {
-    workerPath: chrome.runtime.getURL('lib/worker.min.js'),
+    workerPath: chrome.runtime.getURL('lib/cit-ocr-worker.js'),
     corePath: chrome.runtime.getURL('lib'),
     langPath: chrome.runtime.getURL('tessdata'),
     workerBlobURL: false,
