@@ -3,84 +3,44 @@
   <head>
     <meta charset="utf-8">
     <title>图片翻译</title>
-    <style>
-      :root { color-scheme: light; }
-      body {
-        margin: 0;
-        width: 300px;
-        font: 13px/1.55 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-        color: #202124;
-        background: #fff;
-      }
-      header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 12px 14px 8px;
-      }
-      header img { width: 24px; height: 24px; }
-      h1 { margin: 0; font-size: 15px; font-weight: 650; }
-      h2 {
-        margin: 0;
-        padding: 0 14px;
-        font-size: 12px;
-        font-weight: 650;
-        color: #5f6368;
-      }
-      ol, p { margin: 0; }
-      ol { padding: 0 14px 12px 32px; }
-      li { margin: 4px 0; }
-      .settings {
-        padding: 4px 14px 8px;
-      }
-      label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 4px 0;
-        cursor: pointer;
-      }
-      .menu-hint, .hint {
-        padding: 0 14px 12px;
-        color: #5f6368;
-        font-size: 12px;
-      }
-      .hint { padding-bottom: 14px; }
-      #engine-settings.focus-target {
-        background: #e8f0fe;
-        box-shadow: inset 0 0 0 2px #1a73e8;
-        border-radius: 8px;
-        margin: 0 8px 8px;
-        padding: 8px 6px 4px;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="settings.css">
   </head>
-  <body>
-    <header>
-      <img src="icons/icon32.png" alt="">
-      <h1>图片翻译</h1>
-    </header>
-    <div id="engine-settings">
-      <h2>英文段落自动翻译</h2>
-        <label>所有网页 <select id="autoEngine">
-          <option value="">关闭</option>
-          <option value="google">谷歌翻译</option>
-          <option value="bing">必应翻译</option>
-        </select></label>
-        <p class="hint">开启后，所有普通网页（包括已登录页面）的可见英文段落会发送给所选服务，简体中文显示在原文下方。</p>
-        <h2>右键菜单里显示</h2>
-      <div class="settings">
-        <label><input id="engine-google" type="checkbox"> 谷歌翻译</label>
-        <label><input id="engine-bing" type="checkbox"> 必应翻译（中国大陆通常可用）</label>
+  <body class="popup-page">
+    <main>
+      <header>
+        <img src="icons/icon32.png" alt="">
+        <h1>图片翻译</h1>
+      </header>
+      <div id="engine-settings">
+        <section class="card" aria-labelledby="menu-title">
+          <h2 id="menu-title">右键翻译</h2>
+          <label class="choice"><input id="engine-google" type="checkbox"> 谷歌翻译</label>
+          <label class="choice"><input id="engine-bing" type="checkbox"> 必应翻译（中国大陆通常可用）</label>
+          <p id="menu-hint" role="status"></p>
+        </section>
+        <section class="card" aria-labelledby="auto-title">
+          <h2 id="auto-title">自动翻译英文段落</h2>
+          <label class="service" for="autoEngine">所有网页
+            <select id="autoEngine" aria-describedby="auto-hint" disabled>
+              <option value="">关闭</option>
+              <option value="google">谷歌翻译</option>
+              <option value="bing">必应翻译</option>
+            </select>
+          </label>
+          <p id="auto-hint">开启后，普通网页（含已登录页面）的可见英文段落会发送给选定服务，译文显示在原文下方。</p>
+          <p id="auto-status" role="status" hidden></p>
+        </section>
       </div>
-      <p id="menu-hint" class="menu-hint"></p>
-    </div>
-    <ol>
-      <li>在网页的图片上右键，或先选中文字再右键，再选择要使用的翻译服务</li>
-      <li>图片和选中文字的译文都会显示在当前页的悬浮小窗里，可用鼠标拖动，也可以选中窗里的文字。小窗会按译文长短自动调节，并尽量保持原文的分段、换行和对齐，方便对照。点「关闭」即可去掉小窗。</li>
-      <li>不是中文的内容会译成简体中文；如果原文是简体中文，则译成英文。</li>
-    </ol>
-    <p class="hint">第一次翻译图片可能需要几秒来加载识别组件。请尽量选择文字清晰的图片。输入框里的选中文字会以弹窗显示译文。至少要保留一个翻译选项。</p>
+      <details class="card">
+        <summary>使用方法</summary>
+        <ol>
+          <li>在图片上右键，或选中文字后右键，选择翻译服务。右键菜单至少保留一项。</li>
+          <li>译文在网页悬浮窗中显示，可拖动、选取文字或按 Esc 关闭。</li>
+          <li>外文译为简体中文，简体中文译为英文。首次识别图片可能需要几秒，文字越清晰越容易识别。</li>
+        </ol>
+      </details>
+    </main>
     <script src="popup.js"></script>
   </body>
 </html>

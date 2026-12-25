@@ -455,9 +455,11 @@ function boot() {
     .toolbar {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      padding: 8px 10px 0;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid currentColor;
+      border-bottom-color: color-mix(in srgb, currentColor 18%, transparent);
       cursor: move;
       user-select: none;
     }
@@ -470,10 +472,14 @@ function boot() {
       color: #202124;
       font-size: 12px;
       line-height: 1;
-      padding: 6px 8px;
+      min-height: 32px;
+      padding: 6px 10px;
       border-radius: 4px;
       font-family: inherit;
     }
+    .toolbar span { font-size: 13px; font-weight: 600; }
+    .toolbar button:focus-visible { outline: 2px solid #4b91ff; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .popup .spinner { animation: none; } }
     .toolbar button:hover { background: #e8eaed; }
     .popup.is-error .toolbar button,
     .popup.is-loading .toolbar button {
@@ -1560,12 +1566,14 @@ function boot() {
       this.buildPopup('loading');
       const body = document.createElement('div');
       body.className = 'body';
+      body.setAttribute('role', 'status');
+      this.popup.appendChild(body);
       const spinner = document.createElement('span');
       spinner.className = 'spinner';
+      spinner.setAttribute('aria-hidden', 'true');
       const label = document.createElement('span');
       label.textContent = '翻译中…';
       body.append(spinner, label);
-      this.popup.appendChild(body);
       this.bodyEl = body;
       this.place();
     }
@@ -1577,14 +1585,15 @@ function boot() {
       this.addToolbar();
       const body = document.createElement('div');
       body.className = 'body';
-      body.textContent = message || '翻译失败，请稍后重试';
+      body.setAttribute('role', 'alert');
       this.popup.appendChild(body);
+      body.textContent = message || '翻译失败，请稍后重试';
       this.bodyEl = body;
       this.place();
       clearTimeout(this.errorTimer);
       this.errorTimer = setTimeout(() => {
-        if (!this.destroyed) this.destroy();
-      }, 4000);
+        if (!this.destroyed && !this.shadow.activeElement) this.destroy();
+      }, 8000);
     }
 
     showResult(text, blocks) {
@@ -1647,6 +1656,7 @@ function boot() {
     buildPopup(kind) {
       this.popup = document.createElement('div');
       this.popup.className = 'popup';
+      this.popup.lang = 'zh-CN';
       if (kind === 'error') this.popup.classList.add('is-error');
       if (kind === 'loading') this.popup.classList.add('is-loading');
       this.wrap.appendChild(this.popup);
@@ -1655,6 +1665,9 @@ function boot() {
     addToolbar() {
       const toolbar = document.createElement('div');
       toolbar.className = 'toolbar';
+      const title = document.createElement('span');
+      title.textContent = this.phase === 'error' ? '翻译失败' : '翻译结果';
+      toolbar.appendChild(title);
       const close = document.createElement('button');
       close.type = 'button';
       close.textContent = '关闭';
@@ -1926,14 +1939,16 @@ function boot() {
   function showDetachedToast(message) {
     const host = document.createElement('div');
     host.setAttribute('data-cit-toast', '1');
-    host.style.cssText = 'all:initial;position:fixed;z-index:2147483647;left:50%;bottom:24px;transform:translateX(-50%);pointer-events:auto;';
+    host.style.cssText = 'all:initial;position:fixed;z-index:2147483647;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);pointer-events:none;';
     const shadow = host.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
     style.textContent = 'div{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:rgba(32,33,36,0.94);color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.28);}';
     const card = document.createElement('div');
-    card.textContent = message;
+    card.setAttribute('role', 'status');
+    card.style.overflowWrap = 'anywhere';
     shadow.append(style, card);
     (document.documentElement || document.body).appendChild(host);
+    card.textContent = message;
     setTimeout(() => host.remove(), 4000);
   }
 }

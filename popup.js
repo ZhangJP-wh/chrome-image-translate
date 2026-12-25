@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     if (!next.google && !next.bing) {
       event.target.checked = true;
+      document.getElementById('menu-hint').textContent = '右键菜单至少需要保留一个翻译服务。';
       return;
     }
     await saveEngines(next);
@@ -81,7 +82,7 @@ async function maybeFocusSettings() {
   const shouldFocus = await takeFocusFlag();
   if (!shouldFocus) return;
   section.classList.add('focus-target');
-  section.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  section.scrollIntoView({ block: 'nearest' });
   const first = document.getElementById('engine-google');
   if (first) first.focus();
   setTimeout(() => section.classList.remove('focus-target'), 2400);
@@ -97,8 +98,30 @@ if (chrome.storage && chrome.storage.onChanged) {
 
 const autoSelect = document.getElementById('autoEngine');
 autoSelect.disabled = true;
+const autoStatus = document.getElementById('auto-status');
+function reportAutoStatus(message) {
+  autoStatus.hidden = false;
+  autoStatus.textContent = message;
+}
+
+let savedAutoEngine = '';
 chrome.storage.local.get('autoEngine').then(({autoEngine}) => {
-  autoSelect.value = autoEngine || '';
+  savedAutoEngine = autoEngine || '';
+  autoSelect.value = savedAutoEngine;
   autoSelect.disabled = false;
-});
-autoSelect.onchange = () => chrome.storage.local.set({autoEngine: autoSelect.value});
+}).catch(() => reportAutoStatus('无法读取自动翻译设置，请重新打开此界面。'));
+
+autoSelect.onchange = async () => {
+  autoSelect.disabled = true;
+  try {
+    await chrome.storage.local.set({autoEngine: autoSelect.value});
+    savedAutoEngine = autoSelect.value;
+    reportAutoStatus(savedAutoEngine ? '已开启自动翻译。' : '已关闭自动翻译。');
+  } catch {
+    autoSelect.value = savedAutoEngine;
+    reportAutoStatus('设置保存失败，请重试。');
+  } finally {
+    autoSelect.disabled = false;
+    if (document.activeElement === document.body) autoSelect.focus();
+  }
+};
