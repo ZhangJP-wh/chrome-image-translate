@@ -1,11 +1,15 @@
 # 图片翻译 / Image Translate
 
+更新扩展后刷新网页。在「图片翻译」弹出页的「英文段落自动翻译」中选择谷歌或必应即可启用（默认关闭）。所有普通网页包括私人页面的可见英文段落都会发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
+
+Choose Google or Bing under automatic paragraph translation to send visible English paragraphs across all sites to that provider and display Chinese below each paragraph. Off by default. Reload existing tabs after updating.
+
 Chrome / Edge 扩展：在网页**图片**或**选中的文字**上右键「翻译」，可选「谷歌翻译」或「必应翻译」。译文以可拖动的悬浮小窗显示在当前页，不覆盖原文，也不打开新标签。不是简体中文的内容（包括日语、韩语、繁体中文、英语等）一律译成简体中文；如果原文是简体中文，则译成英文。
 
 Chrome / Edge extension: right-click an **image** or **selected text** → **翻译** → **谷歌翻译** or **必应翻译**. The translation appears in a draggable floating window on the same page, without covering the original and without opening a new tab. Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English.
 
 **仓库 / Repo:** https://github.com/ZhangJP-wh/chrome-image-translate  
-**版本 / Version:** **0.1.16**（见 `manifest.json`）
+**版本 / Version:** **0.1.17**（见 `manifest.json`）
 
 ### 一句话场景 / What it’s for
 
@@ -169,7 +173,7 @@ Some sites (such as X) clear the selection when the context menu opens. The exte
   Image translation currently targets ordinary `<img>` elements (including cross-origin, `blob:`, and `data:` images). Canvas and pure CSS background images are not specially handled yet.
 - 预置的图片识别语言模型包含英语、简体中文、日语和韩语（均来自 tessdata_fast 一类的 LSTM 模型，本地加载，不走 CDN）。日语图会按 `jpn+eng` 识别（可夹杂 Youtube 这类英文），韩语按 `kor+eng`，其余仍用 `eng+chi_sim`。不会把 `chi_sim` 和 `jpn` 放进同一次识别，以免两个 CJK 模型互相干扰。目前未附带竖排日语（`jpn_vert`）模型，从上到下的日文可能识别较差。其他语言也可能认出一部分，但效果会差一些。手写或艺术字仍可能识别不准。  
   The bundled OCR packs cover English, Simplified Chinese, Japanese, and Korean (tessdata_fast-style LSTM models, loaded locally with no CDN). Japanese images are recognized with `jpn+eng` (so mixed English such as “Youtube” is kept), Korean with `kor+eng`, and everything else with `eng+chi_sim`. `chi_sim` and `jpn` are never combined in one pass, because they share CJK code points and can degrade each other. Vertical Japanese (`jpn_vert`) is not bundled, so tategaki text may be misread. Other languages may be partially recognized, with lower accuracy. Handwriting and stylized type may still be misread.
-- 译文一律显示在当前页的悬浮小窗中，不会打开新标签，也不会改写输入框里的原文。若选区在右键后被页面清掉，一般仍可凭当时记下的文字完成翻译。  
+- 右键翻译的译文显示在当前页的悬浮小窗中，不会打开新标签，也不会改写输入框里的原文。若选区在右键后被页面清掉，一般仍可凭当时记下的文字完成翻译。
   The translation is always shown in an on-page floating window: it will not open a new tab or overwrite text inside an input. If a site clears the selection after the right-click, the snapshot taken at that moment is usually enough to finish the translation.
 - Chrome 内置 PDF 阅读器通常无法注入扩展脚本，因此 PDF 里的选中文字可能无法翻译。  
   Chrome’s built-in PDF viewer usually cannot run the content script, so selected text in a PDF may not translate.
@@ -229,6 +233,10 @@ Do not use real browsing history, private URLs, or real account data in README/r
 ---
 
 ## 变更 / Changelog
+
+### v0.1.17
+
+- 新增英文段落自动翻译，可单独选择服务或关闭。
 
 ### v0.1.16
 

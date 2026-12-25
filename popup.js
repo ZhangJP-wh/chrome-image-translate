@@ -94,3 +94,11 @@ if (chrome.storage && chrome.storage.onChanged) {
     }
   });
 }
+
+const autoSelect = document.getElementById('autoEngine');
+autoSelect.disabled = true;
+chrome.storage.local.get('autoEngine').then(({autoEngine}) => {
+  autoSelect.value = autoEngine || '';
+  autoSelect.disabled = false;
+});
+autoSelect.onchange = () => chrome.storage.local.set({autoEngine: autoSelect.value});

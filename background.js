@@ -728,3 +728,23 @@ async function handleImageTranslate(info, tab, engine) {
     await reportError(friendlyError(err, '翻译失败，请稍后重试'));
   }
 }
+
+async function translateParagraph({text, engine}) {
+  if (!['google', 'bing'].includes(engine) || typeof text !== 'string') return '';
+  const {languages} = await chrome.i18n.detectLanguage(text);
+  if (languages[0]?.language !== 'en' || languages[0].percentage < 60) return '';
+  const parts = text.match(/.{1,950}(?:\s|$)|.{1,950}/gu);
+  const result = [];
+  for (const part of parts) {
+    if ((await chrome.storage.local.get('autoEngine')).autoEngine !== engine) return '';
+    const [line] = await translateLines([part], engine, engine === 'bing' ? BING_TO_ZH : TARGET_ZH);
+    result.push(line);
+  }
+  return result.join('');
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.type !== 'CIT_PARAGRAPH' || sender.frameId !== 0) return;
+  translateParagraph(msg).then(reply, () => reply(null));
+  return true;
+});
