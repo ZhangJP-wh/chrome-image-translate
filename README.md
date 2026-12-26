@@ -9,7 +9,7 @@ Chrome / Edge 扩展：在网页**图片**或**选中的文字**上右键「翻�
 Chrome / Edge extension: right-click an **image** or **selected text** → **翻译** → **谷歌翻译** or **必应翻译**. The translation appears in a draggable floating window on the same page, without covering the original and without opening a new tab. Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English.
 
 **仓库 / Repo:** https://github.com/ZhangJP-wh/chrome-image-translate  
-**版本 / Version:** **0.1.18**（见 `manifest.json`）
+**版本 / Version:** **0.1.19**（见 `manifest.json`）
 
 ### 一句话场景 / What it’s for
 
@@ -233,6 +233,10 @@ Do not use real browsing history, private URLs, or real account data in README/r
 ---
 
 ## 变更 / Changelog
+
+### 0.1.19
+
+修复 Chrome 工具栏弹窗首次打开时挤成窄条的问题。标题和翻译选项正常横排，展开使用方法后可以纵向滚动。
 
 ### 0.1.18
 

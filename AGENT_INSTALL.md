@@ -10,6 +10,8 @@ If a user pastes https://github.com/ZhangJP-wh/chrome-image-translate and asks y
 
 ## Success criteria / 成功标准
 
+- 重新加载扩展后，点击工具栏图标，确认「图片翻译」标题横排，两个右键翻译选项和「自动翻译英文段落」下拉框完整可见。展开「使用方法」后应能滚动至末尾。
+
 - Extension loaded via “Load unpacked” / 「加载已解压的扩展程序」
 - The extension named 「图片翻译」 appears in `chrome://extensions` (or `edge://extensions`)
 - Toolbar icon visible (project blue-and-white text-card icon)
