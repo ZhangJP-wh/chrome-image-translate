@@ -1,8 +1,8 @@
 # Agent install instructions / Agent 安装说明
 
-更新扩展后刷新网页。在「图片翻译」弹出页的「英文段落自动翻译」中选择谷歌或必应即可启用（默认关闭）。所有普通网页包括私人页面的可见英文段落都会发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
+更新扩展后刷新网页。在「图片翻译」弹出页的「自动翻译段落」中选择谷歌或必应即可启用（默认关闭）。开启后，扩展会将普通网页（含私人页面）上可见的英语、日语和韩语段落发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
 
-Choose Google or Bing under automatic paragraph translation to send visible English paragraphs across all sites to that provider and display Chinese below each paragraph. Off by default. Reload existing tabs after updating.
+Choose Google or Bing under automatic paragraph translation to send visible English, Japanese and Korean paragraphs across all sites to that provider and display Simplified Chinese below each paragraph. Off by default. Reload existing tabs after updating.
 
 If a user pastes https://github.com/ZhangJP-wh/chrome-image-translate and asks you to install this extension, follow this file.
 
@@ -10,7 +10,7 @@ If a user pastes https://github.com/ZhangJP-wh/chrome-image-translate and asks y
 
 ## Success criteria / 成功标准
 
-- 重新加载扩展后，点击工具栏图标，确认「图片翻译」标题横排，两个右键翻译选项和「自动翻译英文段落」下拉框完整可见。展开「使用方法」后应能滚动至末尾。
+- 重新加载扩展后，点击工具栏图标，确认「图片翻译」标题横排，两个右键翻译选项和「自动翻译段落」下拉框完整可见。展开「使用方法」后应能滚动至末尾。
 
 - Extension loaded via “Load unpacked” / 「加载已解压的扩展程序」
 - The extension named 「图片翻译」 appears in `chrome://extensions` (or `edge://extensions`)

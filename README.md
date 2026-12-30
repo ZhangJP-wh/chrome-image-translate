@@ -1,15 +1,15 @@
 # 图片翻译 / Image Translate
 
-更新扩展后刷新网页。在「图片翻译」弹出页的「英文段落自动翻译」中选择谷歌或必应即可启用（默认关闭）。所有普通网页包括私人页面的可见英文段落都会发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
+更新扩展后刷新网页。在「图片翻译」弹出页的「自动翻译段落」中选择谷歌或必应即可启用（默认关闭）。开启后，扩展会将普通网页（含私人页面）上可见的英语、日语和韩语段落发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
 
-Choose Google or Bing under automatic paragraph translation to send visible English paragraphs across all sites to that provider and display Chinese below each paragraph. Off by default. Reload existing tabs after updating.
+Choose Google or Bing under automatic paragraph translation to send visible English, Japanese and Korean paragraphs across all sites to that provider and display Simplified Chinese below each paragraph. Off by default. Reload existing tabs after updating.
 
 Chrome / Edge 扩展：在网页**图片**或**选中的文字**上右键「翻译」，可选「谷歌翻译」或「必应翻译」。译文以可拖动的悬浮小窗显示在当前页，不覆盖原文，也不打开新标签。不是简体中文的内容（包括日语、韩语、繁体中文、英语等）一律译成简体中文；如果原文是简体中文，则译成英文。
 
 Chrome / Edge extension: right-click an **image** or **selected text** → **翻译** → **谷歌翻译** or **必应翻译**. The translation appears in a draggable floating window on the same page, without covering the original and without opening a new tab. Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English.
 
 **仓库 / Repo:** https://github.com/ZhangJP-wh/chrome-image-translate  
-**版本 / Version:** **0.1.19**（见 `manifest.json`）
+**版本 / Version:** **0.1.20**（见 `manifest.json`）
 
 ### 一句话场景 / What it’s for
 
@@ -233,6 +233,10 @@ Do not use real browsing history, private URLs, or real account data in README/r
 ---
 
 ## 变更 / Changelog
+
+### 0.1.20
+
+自动翻译支持英语、日语和韩语。滚动时按可见正文处理，分别重试失败的段落。X 等网站在同一正文框内用换行分段时，简体中文译文按原顺序排列在正文下方。纯汉字日文和极短的句子可能无法识别。
 
 ### 0.1.19
 

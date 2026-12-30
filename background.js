@@ -247,6 +247,7 @@ async function requestTranslateChunk(chunk, targetLang) {
   let res;
   try {
     res = await fetch(TRANSLATE_URL, {
+      signal: AbortSignal.timeout(20000),
       method: 'POST',
       headers: {
         'Content-Type': 'application/json+protobuf',
@@ -731,13 +732,21 @@ async function handleImageTranslate(info, tab, engine) {
 
 async function translateParagraph({text, engine}) {
   if (!['google', 'bing'].includes(engine) || typeof text !== 'string') return '';
-  const {languages} = await chrome.i18n.detectLanguage(text);
-  if (languages[0]?.language !== 'en' || languages[0].percentage < 60) return '';
+  // Short posts often get "und". Kana and Hangul are stronger local signals.
+  const body = text.replace(/https?:\/\/\S+|[@#][\p{L}\d_]+/gu, '').trim();
+  if (!/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(body)) {
+    if (/\p{Script=Han}/u.test(body)) return '';
+    const {languages} = await chrome.i18n.detectLanguage(body);
+    const lang = languages[0]?.language;
+    if (lang !== 'en' && !((!lang || lang === 'und') &&
+        /\b(the|this|that|are|is|was|you|we|my|it|have|what|how|why|thanks|thank|good|hello|love|today)\b/i.test(body))) return '';
+  }
   const parts = text.match(/.{1,950}(?:\s|$)|.{1,950}/gu);
   const result = [];
   for (const part of parts) {
     if ((await chrome.storage.local.get('autoEngine')).autoEngine !== engine) return '';
     const [line] = await translateLines([part], engine, engine === 'bing' ? BING_TO_ZH : TARGET_ZH);
+    if (!line?.trim()) return null;
     result.push(line);
   }
   return result.join('');
