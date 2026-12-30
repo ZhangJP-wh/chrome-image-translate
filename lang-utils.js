@@ -1,4 +1,4 @@
-/* 图片翻译 - language helpers (browser + node) */
+/* 自动翻译 - language helpers (browser + node) */
 (function (root) {
   'use strict';
 

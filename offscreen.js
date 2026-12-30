@@ -1,4 +1,4 @@
-/* 图片翻译 - offscreen OCR (Tesseract.js) */
+/* 自动翻译 - offscreen OCR (Tesseract.js) */
 'use strict';
 
 let workerPromise = null;

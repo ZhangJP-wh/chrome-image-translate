@@ -1,15 +1,15 @@
-# 图片翻译 / Image Translate
+# 自动翻译
 
-更新扩展后刷新网页。在「图片翻译」弹出页的「自动翻译段落」中选择谷歌或必应即可启用（默认关闭）。开启后，扩展会将普通网页（含私人页面）上可见的英语、日语和韩语段落发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
+更新扩展后刷新网页。在「自动翻译」弹出页的「自动翻译段落」中选择谷歌或必应即可启用（默认关闭）。开启后，扩展会将普通网页（含私人页面）上可见的英语、日语和韩语段落发送给所选服务。滚动或加载新内容时继续翻译，关闭后移除译文。仅处理主网页文字，图片仍需右键翻译。
 
 Choose Google or Bing under automatic paragraph translation to send visible English, Japanese and Korean paragraphs across all sites to that provider and display Simplified Chinese below each paragraph. Off by default. Reload existing tabs after updating.
 
-Chrome / Edge 扩展：在网页**图片**或**选中的文字**上右键「翻译」，可选「谷歌翻译」或「必应翻译」。译文以可拖动的悬浮小窗显示在当前页，不覆盖原文，也不打开新标签。不是简体中文的内容（包括日语、韩语、繁体中文、英语等）一律译成简体中文；如果原文是简体中文，则译成英文。
+Chrome / Edge 扩展：在网页**图片**或**选中的文字**上右键「自动翻译」，可选「谷歌翻译」或「必应翻译」。译文以可拖动的悬浮小窗显示在当前页，不覆盖原文，也不打开新标签。不是简体中文的内容（包括日语、韩语、繁体中文、英语等）一律译成简体中文；如果原文是简体中文，则译成英文。
 
-Chrome / Edge extension: right-click an **image** or **selected text** → **翻译** → **谷歌翻译** or **必应翻译**. The translation appears in a draggable floating window on the same page, without covering the original and without opening a new tab. Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English.
+Chrome / Edge extension: right-click an **image** or **selected text** → **自动翻译** → **谷歌翻译** or **必应翻译**. The translation appears in a draggable floating window on the same page, without covering the original and without opening a new tab. Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English.
 
 **仓库 / Repo:** https://github.com/ZhangJP-wh/chrome-image-translate  
-**版本 / Version:** **0.1.20**（见 `manifest.json`）
+**版本 / Version:** **0.1.21**（见 `manifest.json`）
 
 ### 一句话场景 / What it’s for
 
@@ -32,7 +32,7 @@ Chrome / Edge extension: right-click an **image** or **selected text** → **翻
 
 示例图（虚构英文句子，不是真实网页截图）：
 
-![示例：一句待翻译的英文，可用于试用图片翻译](demo/test-en-text.png)
+![示例：一句待翻译的英文，可用于试译图片](demo/test-en-text.png)
 
 > 说明：README 与仓库配图只用**脱敏或虚构**的演示内容，绝不放真实浏览记录、私人网址 / 标题或真实账号数据。  
 > Note: README and repo images must use **fictional or redacted** demo content only — never real browsing history, private URLs/titles, or real account data.
@@ -55,16 +55,16 @@ Chrome / Edge extension: right-click an **image** or **selected text** → **翻
 
 装好后：
 
-- 在网页的**图片**上右键 → **翻译** → **谷歌翻译** 或 **必应翻译**
-- 或先**选中一段文字**再右键 → **翻译** → 同样可选这两种服务
+- 在网页的**图片**上右键 → **自动翻译** → **谷歌翻译** 或 **必应翻译**
+- 或先**选中一段文字**再右键 → **自动翻译** → 同样可选这两种服务
 - 稍等片刻，当前页会出现一个可拖动的悬浮小窗，里面是译文。不是简体中文（包括日语、韩语、繁体中文、英语等）会译成简体中文；原文是简体中文则会译成英文
 - 可拖动小窗、选中窗里的文字，或点 **关闭** 去掉小窗
-- 点工具栏上的扩展图标，可以勾选要显示的翻译服务：只开一项时，该项会出现在右键一级菜单；两项都开时，会出现「翻译」二级菜单（这是 Chrome 的限制）
-- 仓库里的 `demo/test-en-text.png` 是一张虚构英文示例图，可以放到任意普通网页里用来试用图片翻译
+- 点工具栏上的扩展图标，可以勾选要显示的翻译服务：只开一项时，该项会出现在右键一级菜单；两项都开时，会出现「自动翻译」二级菜单（这是 Chrome 的限制）
+- 仓库里的 `demo/test-en-text.png` 是一张虚构英文示例图，可以放到任意普通网页里用来试译图片
 
 Then:
 
-- Right-click an **image** → **翻译** → **谷歌翻译** or **必应翻译**
+- Right-click an **image** → **自动翻译** → **谷歌翻译** or **必应翻译**
 - Or **select text**, then right-click → the same submenu
 - Stay on the same page; the translation appears in a draggable floating window
 - You can select text in the window, or click **关闭** to dismiss it. Text that is not Simplified Chinese (including Japanese and Korean) becomes Simplified Chinese; Simplified Chinese becomes English
@@ -91,7 +91,7 @@ Copy everything below (including the URL) to any Agent that can operate the user
 Please install this Chrome/Edge extension for me from:
 https://github.com/ZhangJP-wh/chrome-image-translate
 
-Goal: load the unpacked extension so I can use “图片翻译 / Image Translate”.
+Goal: load the unpacked extension so I can use “自动翻译”.
 
 Steps (do them for me; Mac and Windows are the same flow):
 1. Download the repo ZIP from GitHub (Code → Download ZIP), or clone the repo.
@@ -99,12 +99,12 @@ Steps (do them for me; Mac and Windows are the same flow):
 3. Open chrome://extensions (or edge://extensions). Enable Developer mode.
 4. Click “Load unpacked” / “加载已解压的扩展程序” and select that folder.
 5. If Chrome asks for site access / host permissions, allow it.
-6. Confirm the extension appears as 「图片翻译」 and the toolbar icon works.
+6. Confirm the extension appears as 「自动翻译」 and the toolbar icon works.
 
 Do not rewrite the extension code unless install fails. Prefer the ZIP download path for non-technical users.
 When done, tell me briefly that it is installed and how to:
-- right-click an image → 翻译 → 谷歌翻译 or 必应翻译
-- select text, then right-click → 翻译 → the same two options
+- right-click an image → 自动翻译 → 谷歌翻译 or 必应翻译
+- select text, then right-click → 自动翻译 → the same two options
 - drag the floating window, select text in it, or click 关闭
 - text that is not Simplified Chinese (including Japanese and Korean) is translated into Simplified Chinese; Simplified Chinese is translated into English
 ```
@@ -118,7 +118,7 @@ See also [`AGENT_INSTALL.md`](./AGENT_INSTALL.md).
 
 | 中文 | English |
 |------|---------|
-| 在网页**图片**上右键 → **翻译** → **谷歌翻译** 或 **必应翻译** | Right-click an **image** → **翻译** → **谷歌翻译** or **必应翻译** |
+| 在网页**图片**上右键 → **自动翻译** → **谷歌翻译** 或 **必应翻译** | Right-click an **image** → **自动翻译** → **谷歌翻译** or **必应翻译** |
 | 选中文字后右键，菜单相同，两种服务都可用 | The same submenu works for **selected text**, with both engines |
 | 图片和选中文字：译文都显示在当前页的可拖动悬浮小窗里，不覆盖原文 | Images and selected text: the translation appears in a draggable on-page floating window, without covering the original |
 | 不是简体中文（包括日语、韩语、繁体中文、英语等）一律译成简体中文；原文是简体中文则译成英文 | Text that is not Simplified Chinese (including Japanese, Korean, Traditional Chinese, and English) is translated into Simplified Chinese; Simplified Chinese is translated into English |
@@ -131,9 +131,9 @@ See also [`AGENT_INSTALL.md`](./AGENT_INSTALL.md).
 | 全程留在当前页，不打开新标签 | Stays on the current page; no new tab |
 | 「必应翻译」排在「谷歌翻译」下面，面向中国大陆等谷歌可能无法访问的网络，无需申请密钥 | **必应翻译** sits below **谷歌翻译** for networks where Google is unreachable (e.g. mainland China); no API key to apply for |
 | 图片识别（OCR）在本地完成，不依赖 CDN；选中文字不经过 OCR | Image OCR runs locally with no CDN; selected text skips OCR |
-| 点工具栏图标可勾选显示「谷歌翻译」「必应翻译」或两项都显示。只开一项时出现在右键一级菜单；两项都开时收成「翻译」子菜单，并多一行提示可在设置里只勾选一项；点击该行会打开设置页并定位到勾选项 | In the toolbar popup, choose Google, Bing, or both. One engine appears as a top-level item; both are grouped under a **翻译** submenu, whose hint row opens the settings page and focuses the engine checkboxes |
+| 点工具栏图标可勾选显示「谷歌翻译」「必应翻译」或两项都显示。只开一项时出现在右键一级菜单；两项都开时收成「自动翻译」子菜单，并多一行提示可在设置里只勾选一项；点击该行会打开设置页并定位到勾选项 | In the toolbar popup, choose Google, Bing, or both. One engine appears as a top-level item; both are grouped under a **自动翻译** submenu, whose hint row opens the settings page and focuses the engine checkboxes |
 | 菜单使用本项目的蓝白文字卡片图标（Chrome 会把扩展图标显示在右键菜单旁） | Menu uses the project’s blue-and-white text-card icon (Chrome shows the extension icon beside the item) |
-| 自带虚构英文示例图 `demo/test-en-text.png`，方便试用图片翻译 | Ships a fictional English demo image `demo/test-en-text.png` for trying image translation |
+| 自带虚构英文示例图 `demo/test-en-text.png`，方便试译图片 | Ships a fictional English demo image `demo/test-en-text.png` for trying image translation |
 
 ---
 
@@ -143,9 +143,9 @@ See also [`AGENT_INSTALL.md`](./AGENT_INSTALL.md).
 
 The extension finds text in an image locally, translates it with the engine you picked, and shows the result in an on-page floating window. Selected page text is translated directly (no OCR) and shown the same way. Text that is not Simplified Chinese — including Japanese, Korean, Traditional Chinese, and English — is translated into Simplified Chinese; Simplified Chinese is translated into English. The window is draggable, its text is selectable, and it does not cover the original. It also resizes to the translation: a long letter gets a taller window, a short snippet stays compact. Paragraphs, line breaks, and alignment (left, right, or center) follow the original as closely as possible, so you can compare the two side by side.
 
-默认情况下，图片和选中文字共用同一个「翻译」菜单：点开后先是「谷歌翻译」，下面是「必应翻译」。也可以在工具栏弹出页里只勾选其中一项，这时该项会直接出现在右键一级菜单，不再经过二级菜单。前者走 Google 翻译，在中国大陆往往需要可访问 Google 的网络；后者走必应翻译的公开网页通道（通常会落到 `cn.bing.com`），在中国大陆一般可直接使用，也不需要用户自己申请密钥。
+默认情况下，图片和选中文字共用同一个「自动翻译」菜单：点开后先是「谷歌翻译」，下面是「必应翻译」。也可以在工具栏弹出页里只勾选其中一项，这时该项会直接出现在右键一级菜单，不再经过二级菜单。前者走 Google 翻译，在中国大陆往往需要可访问 Google 的网络；后者走必应翻译的公开网页通道（通常会落到 `cn.bing.com`），在中国大陆一般可直接使用，也不需要用户自己申请密钥。
 
-图片翻译时，扩展会先从识别出的每一行的位置找出原图的文字栏（例如一封居中的单栏邮件），再相对这一栏判断对齐：共用同一左边线的行都按左对齐，即使很短、或这一栏整体偏右；只有确实居中或右边线对齐的行才居中或右对齐。比正文明显高的行当作标题，加大加粗显示；以「•」「+」等符号开头、下一行悬挂缩进的行显示成列表项；段落之间的空隙按原图的行距来定。邮件顶部的标题、发件人这类离正文较远的内容，会作为单独的一块放在最前面。Logo 之类的单个零散字符会被略去，不再送去翻译。小窗宽度接近原图文字栏在屏幕上的宽度，优先放在图片右侧，其次左侧；放不下时，放在不盖住文字的空白处，最后才会叠在图上。
+翻译图片时，扩展会先从识别出的每一行的位置找出原图的文字栏（例如一封居中的单栏邮件），再相对这一栏判断对齐：共用同一左边线的行都按左对齐，即使很短、或这一栏整体偏右；只有确实居中或右边线对齐的行才居中或右对齐。比正文明显高的行当作标题，加大加粗显示；以「•」「+」等符号开头、下一行悬挂缩进的行显示成列表项；段落之间的空隙按原图的行距来定。邮件顶部的标题、发件人这类离正文较远的内容，会作为单独的一块放在最前面。Logo 之类的单个零散字符会被略去，不再送去翻译。小窗宽度接近原图文字栏在屏幕上的宽度，优先放在图片右侧，其次左侧；放不下时，放在不盖住文字的空白处，最后才会叠在图上。
 
 For images, the extension first finds the image's text column from the positions of the recognized lines (for example a centered single-column email), then judges alignment against that column: lines sharing a left edge are left-aligned even when short or when the column sits right of center; only lines that are really centered or share a right edge are centered or right-aligned. Lines clearly taller than body text become larger, bold headings; lines starting with a symbol such as “•” or “+” with a hanging indent below become list items; paragraph gaps follow the original line spacing. Content far from the main column, such as an email's subject and sender at the top, is kept as its own block first. Stray single glyphs such as logos are dropped and not translated. The window is about as wide as the text column on screen, placed right of the image, then left; if neither fits, it goes into an empty area that does not cover the text, and overlaps the image only as a last resort.
 
@@ -153,7 +153,7 @@ For images, the extension first finds the image's text column from the positions
 
 The floating window moves with the page content: when you scroll the page or a scrollable area inside it, the window keeps its position relative to the image or text, also after you drag it. It closes by itself on refresh, page close, back/forward, single-page-app navigation, or when the source image is removed or hidden (for example closing X's photo viewer). Esc closes it too.
 
-By default, images and selected text share one **翻译** submenu: **谷歌翻译** first, then **必应翻译**. In the toolbar popup you can enable only one engine, which then appears as a top-level context-menu item with no submenu. Google Translate usually needs a network that can reach Google. Bing uses the public translator page (often `cn.bing.com`) and typically works in mainland China without an API key.
+By default, images and selected text share one **自动翻译** submenu: **谷歌翻译** first, then **必应翻译**. In the toolbar popup you can enable only one engine, which then appears as a top-level context-menu item with no submenu. Google Translate usually needs a network that can reach Google. Bing uses the public translator page (often `cn.bing.com`) and typically works in mainland China without an API key.
 
 部分网站（例如 X）会在打开右键菜单时清掉选区。扩展会在右键按下时立刻记下选中的文字和位置，因此一般仍可翻译。输入框、文本域和下拉框里的选中文字同样显示在悬浮小窗里，而不会改写输入框本身。
 
@@ -169,7 +169,7 @@ Some sites (such as X) clear the selection when the context menu opens. The exte
   The first image translation in a browser profile may take several seconds to load the local OCR engine. A short, downscaled probe is used to tell Japanese / Korean from Chinese, so the first run (and a switch to another language pack) can be a little slower than before.
 - 翻译需要联网。「谷歌翻译」会访问 Google 翻译，在中国大陆通常不可用。「必应翻译」走必应的公开翻译页面，在中国大陆一般可直接使用；这不是微软官方开放的长期 API，若对方改页面，此选项可能暂时失效，需要更新扩展。  
   Translation needs a network. **谷歌翻译** is usually unavailable in mainland China. **必应翻译** uses Bing’s public translator page and typically works there, but it is not a guaranteed official long-term API; if Microsoft changes the page, this option may break until the extension is updated.
-- 当前版本的图片翻译主要支持普通网页里的 `<img>` 图片（含跨域，以及 `blob:` / `data:` 图片）。复杂的画布或纯 CSS 背景图暂未专门处理。  
+- 当前版本的图片识别主要支持普通网页里的 `<img>` 图片（含跨域，以及 `blob:` / `data:` 图片）。复杂的画布或纯 CSS 背景图暂未专门处理。
   Image translation currently targets ordinary `<img>` elements (including cross-origin, `blob:`, and `data:` images). Canvas and pure CSS background images are not specially handled yet.
 - 预置的图片识别语言模型包含英语、简体中文、日语和韩语（均来自 tessdata_fast 一类的 LSTM 模型，本地加载，不走 CDN）。日语图会按 `jpn+eng` 识别（可夹杂 Youtube 这类英文），韩语按 `kor+eng`，其余仍用 `eng+chi_sim`。不会把 `chi_sim` 和 `jpn` 放进同一次识别，以免两个 CJK 模型互相干扰。目前未附带竖排日语（`jpn_vert`）模型，从上到下的日文可能识别较差。其他语言也可能认出一部分，但效果会差一些。手写或艺术字仍可能识别不准。  
   The bundled OCR packs cover English, Simplified Chinese, Japanese, and Korean (tessdata_fast-style LSTM models, loaded locally with no CDN). Japanese images are recognized with `jpn+eng` (so mixed English such as “Youtube” is kept), Korean with `kor+eng`, and everything else with `eng+chi_sim`. `chi_sim` and `jpn` are never combined in one pass, because they share CJK code points and can degrade each other. Vertical Japanese (`jpn_vert`) is not bundled, so tategaki text may be misread. Other languages may be partially recognized, with lower accuracy. Handwriting and stylized type may still be misread.
@@ -181,9 +181,9 @@ Some sites (such as X) clear the selection when the context menu opens. The exte
   Blank lines in a selection are not sent to engines that reject empty strings, so quoted or nested cards with paragraph breaks still translate.
 - 若页面在右键之后大范围重绘，悬浮小窗会尽量出现在原图或原选区附近；你也可以把它拖到更方便对照的位置。  
   If the page heavily redraws after the right-click, the floating window still tries to appear near the image or selection; you can drag it somewhere easier to compare.
-- Chrome 不能给同一个扩展同时放两个一级右键项：只要两项都开，就会被收成「翻译」子菜单。只开其中一项时，该项可以直接出现在一级菜单。  
-  Chrome will not show two top-level context-menu items from one extension at once, so enabling both engines creates a **翻译** submenu. Enabling only one places that item at the top level.
-- Chrome 不能给右键菜单的每一项单独设图标，菜单旁显示的是扩展图标。  
+- Chrome 不能给同一个扩展同时放两个一级右键项：只要两项都开，就会被收成「自动翻译」子菜单。只开其中一项时，该项可以直接出现在一级菜单。
+  Chrome will not show two top-level context-menu items from one extension at once, so enabling both engines creates a **自动翻译** submenu. Enabling only one places that item at the top level.
+- Chrome 不能给右键菜单的每一项单独设图标，菜单旁显示的是扩展图标。
   Chrome cannot set a distinct icon on each context-menu item; it shows the extension icon beside the item.
 - 百度、有道等官方翻译接口需要用户自己申请密钥，因此没有写进这个公开项目。  
   Official APIs such as Baidu or Youdao require a user-issued key, so they are not bundled in this public project.
@@ -233,6 +233,10 @@ Do not use real browsing history, private URLs, or real account data in README/r
 ---
 
 ## 变更 / Changelog
+
+### 0.1.21
+
+扩展更名为「自动翻译」。右键菜单同时启用两项服务时显示「自动翻译」，只启用一项时显示「自动翻译 · 谷歌翻译」或「自动翻译 · 必应翻译」。原有设置保持不变。
 
 ### 0.1.20
 
@@ -320,7 +324,7 @@ Do not use real browsing history, private URLs, or real account data in README/r
 
 ### v0.1.4
 
-- 右键「翻译」展开为子菜单：上面是「谷歌翻译」，下面新增「必应翻译」。图片翻译和选中文字翻译都可以选用  
+- 右键「翻译」展开为子菜单：上面是「谷歌翻译」，下面新增「必应翻译」。翻译图片和选中文字都可以选用
   The **翻译** menu is now a submenu: **谷歌翻译** first, then **必应翻译**. Both image and selected-text translation can use either engine
 - 「必应翻译」走必应公开翻译页面（`https://www.bing.com/translator`，必要时回退到 `https://cn.bing.com/translator`），在中国大陆通常可直接使用，无需申请密钥  
   **必应翻译** uses the public Bing Translator page (`https://www.bing.com/translator`, falling back to `https://cn.bing.com/translator`); it usually works in mainland China and needs no API key

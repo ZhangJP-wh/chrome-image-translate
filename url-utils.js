@@ -1,4 +1,4 @@
-/* 图片翻译 - page URL access helpers (browser + node) */
+/* 自动翻译 - page URL access helpers (browser + node) */
 (function (root) {
   'use strict';
 

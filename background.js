@@ -1,4 +1,4 @@
-/* 图片翻译 - service worker */
+/* 自动翻译 - service worker */
 'use strict';
 
 importScripts('buffer-codec.js', 'layout-utils.js', 'lang-utils.js', 'url-utils.js');
@@ -54,7 +54,7 @@ async function setupMenus() {
   if (engines.google && engines.bing) {
     chrome.contextMenus.create({
       id: MENU_ROOT_ID,
-      title: '翻译',
+      title: '自动翻译',
       contexts: MENU_CONTEXTS,
       documentUrlPatterns: MENU_DOCUMENT_URL_PATTERNS
     });
@@ -84,7 +84,7 @@ async function setupMenus() {
   if (engines.google) {
     chrome.contextMenus.create({
       id: MENU_GOOGLE_ID,
-      title: '谷歌翻译',
+      title: '自动翻译 · 谷歌翻译',
       contexts: MENU_CONTEXTS,
       documentUrlPatterns: MENU_DOCUMENT_URL_PATTERNS
     });
@@ -92,7 +92,7 @@ async function setupMenus() {
   }
   chrome.contextMenus.create({
     id: MENU_BING_ID,
-    title: '必应翻译',
+    title: '自动翻译 · 必应翻译',
     contexts: MENU_CONTEXTS,
     documentUrlPatterns: MENU_DOCUMENT_URL_PATTERNS
   });
@@ -576,7 +576,7 @@ async function handleSelectionTranslate(info, tab, engine) {
         error
       });
     } catch (_err) {
-      console.warn('图片翻译：无法在页面上显示错误', error);
+      console.warn('自动翻译：无法在页面上显示错误', error);
     }
   };
 
@@ -618,7 +618,7 @@ async function handleSelectionTranslate(info, tab, engine) {
     });
   } catch (err) {
     if (isRestrictedPageError(err)) {
-      console.warn('图片翻译：当前页面无法注入脚本', err.cause || err);
+      console.warn('自动翻译：当前页面无法注入脚本', err.cause || err);
       await reportError(CITUrl.FRIENDLY_RESTRICTED_PAGE);
       return;
     }
@@ -640,7 +640,7 @@ async function handleImageTranslate(info, tab, engine) {
         error
       });
     } catch (_err) {
-      console.warn('图片翻译：无法在页面上显示错误', error);
+      console.warn('自动翻译：无法在页面上显示错误', error);
     }
   };
 
@@ -721,11 +721,11 @@ async function handleImageTranslate(info, tab, engine) {
     });
   } catch (err) {
     if (isRestrictedPageError(err)) {
-      console.warn('图片翻译：当前页面无法注入脚本', err.cause || err);
+      console.warn('自动翻译：当前页面无法注入脚本', err.cause || err);
       await reportError(CITUrl.FRIENDLY_RESTRICTED_PAGE);
       return;
     }
-    console.error('图片翻译失败', err);
+    console.error('自动翻译：翻译图片失败', err);
     await reportError(friendlyError(err, '翻译失败，请稍后重试'));
   }
 }

@@ -19,7 +19,7 @@ function updateHint(engines) {
   const hint = document.getElementById('menu-hint');
   if (!hint) return;
   if (engines.google && engines.bing) {
-    hint.textContent = '两项都开时，右键会出现「翻译」二级菜单（这是 Chrome 的限制）。';
+    hint.textContent = '两项都开时，右键会出现「自动翻译」二级菜单（这是 Chrome 的限制）。';
   } else if (engines.google) {
     hint.textContent = '当前只开谷歌翻译，它会直接出现在右键一级菜单里。';
   } else {

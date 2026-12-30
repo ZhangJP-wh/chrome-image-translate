@@ -1,4 +1,4 @@
-/* 图片翻译 - content script */
+/* 自动翻译 - content script */
 'use strict';
 
 if (!window.__citImageTranslateLoaded) {
@@ -1666,7 +1666,7 @@ function boot() {
       const toolbar = document.createElement('div');
       toolbar.className = 'toolbar';
       const title = document.createElement('span');
-      title.textContent = this.phase === 'error' ? '翻译失败' : '翻译结果';
+      title.textContent = this.phase === 'error' ? '自动翻译 · 失败' : '自动翻译 · 结果';
       toolbar.appendChild(title);
       const close = document.createElement('button');
       close.type = 'button';

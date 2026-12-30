@@ -1,4 +1,4 @@
-/* 图片翻译 - JSON-safe binary helpers
+/* 自动翻译 - JSON-safe binary helpers
  * Chrome extension messaging uses JSON (not structured clone) unless opted in
  * on very new Chrome versions, so ArrayBuffer arrives as {}.
  */
